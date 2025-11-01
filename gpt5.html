@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pinnacle — Frontend UI Showcase</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Icons (SVG sprite fallback) -->
+  <style>
+    :root{
+      --bg-1: linear-gradient(135deg,#0f172a 0%, #001219 60%, #071426 100%);
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.04);
+      --accent: #7c5cff;
+      --accent-2: #00d4ff;
+      --muted: rgba(255,255,255,0.65);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--bg-1);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      line-height:1.45;
+    }
+
+    /* Global utility */
+    .container{max-width:1200px;margin:0 auto;padding:32px}
+    a{color:inherit;text-decoration:none}
+    h1,h2,h3{margin:0 0 12px 0;font-family:Poppins, Inter, sans-serif}
+    p{margin:0 0 16px 0;color:var(--muted)}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      box-shadow:0 6px 20px rgba(124,92,255,0.18);color:white;font-weight:600;border:0;cursor:pointer;
+      transform:translateZ(0);backface-visibility:hidden;
+    }
+    .btn:active{transform:translateY(1px) scale(.998)}
+    /* Header */
+    header{position:fixed;left:0;right:0;top:18px;z-index:60;padding:0 28px;display:flex;justify-content:center;pointer-events:none}
+    .nav{
+      width:100%;max-width:1200px;pointer-events:auto;display:flex;align-items:center;justify-content:space-between;
+      gap:16px;padding:10px 16px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(8px);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:10px;display:grid;place-items:center;
+      background:linear-gradient(135deg,#fff 0%, rgba(255,255,255,0.15) 100%);
+      color:#0b1020;font-weight:800;font-size:16px;
+    }
+    nav ul{display:flex;gap:14px;align-items:center;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 10px;border-radius:10px;font-weight:600;color:rgba(230,238,248,0.9)}
+    nav a:hover{background:rgba(255,255,255,0.03)}
+    /* Hero */
+    .hero{
+      min-height:86vh;padding-top:90px;display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;
+    }
+    .hero-left{padding:24px}
+    .kicker{display:inline-flex;gap:10px;align-items:center;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(124,92,255,0.14), rgba(0,212,255,0.07));font-weight:600;color:var(--accent-2);font-size:13px}
+    .title{font-size:44px;line-height:1.02}
+    .lead{max-width:56ch;margin-top:8px}
+    .actions{display:flex;gap:12px;margin-top:22px;align-items:center}
+    .subtle{opacity:.85;font-size:13px;color:var(--muted)}
+    /* Right column: showcase card */
+    .showcase{
+      border-radius:20px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(8px);box-shadow: 0 10px 40px rgba(2,6,23,0.6);
+    }
+    .device{
+      height:420px;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(180deg,#061022 0%, #071827 100%);display:flex;flex-direction:column;
+      padding:18px;border:1px solid rgba(255,255,255,0.02);box-shadow:inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .device .top{display:flex;justify-content:space-between;align-items:center;}
+    .dots{display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.06)}
+    .screen{flex:1;margin-top:18px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#0b1727, #071427);display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px}
+    .card{
+      border-radius:12px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      display:flex;flex-direction:column;gap:8px;transition:transform .25s ease,box-shadow .25s ease;cursor:pointer;
+    }
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .card .small{font-size:12px;color:var(--muted)}
+    .card .big{font-weight:700;font-size:16px}
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+    .feature{
+      border-radius:14px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px);
+    }
+    .feature h3{font-size:18px}
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+    .photo{height:130px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(45deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:.95;transform:scale(1.02);transition:transform .7s ease}
+    .photo:hover img{transform:scale(1.08)}
+    /* Pricing / CTA */
+    .cta{
+      margin-top:34px;padding:22px;border-radius:18px;background:linear-gradient(90deg, rgba(124,92,255,0.08), rgba(0,212,255,0.06));
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .price{font-size:28px;font-weight:800}
+    /* Footer */
+    footer{padding:36px 0 80px 0;color:var(--muted);font-size:14px}
+    /* Mini interactions */
+    .cursor {
+      position:fixed;pointer-events:none;z-index:9999;width:26px;height:26px;border-radius:999px;border:2px solid rgba(255,255,255,0.9);transform:translate(-50%,-50%) scale(1);
+      transition:transform .18s ease, width .18s ease, height .18s ease, border-color .18s ease, background .18s ease;
+      mix-blend-mode:overlay;
+    }
+    .cursor.active{transform:translate(-50%,-50%) scale(1.6);background:rgba(124,92,255,0.12);border-color:var(--accent-2)}
+    /* responsive */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr 1fr}
+      .container{padding:22px}
+    }
+    @media (max-width: 780px){
+      .hero{grid-template-columns:1fr;min-height:86vh;padding-top:110px}
+      .showcase{order:2}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .features{grid-template-columns:1fr}
+    }
+
+    /* prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <!-- Custom cursor -->
+  <div id="cursor" class="cursor" aria-hidden="true"></div>
+
+  <header>
+    <div class="nav container" role="navigation" aria-label="Primary">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">PR</div>
+        <div>
+          <div style="font-weight:700">Pinnacle UI</div>
+          <div style="font-size:12px;color:var(--muted)">Design showcase • interactive</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#pricing" class="cta-link">Pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section class="hero" aria-label="Intro">
+      <!-- left -->
+      <div class="hero-left">
+        <div class="kicker">Design • Motion • UX</div>
+        <h1 class="title">A pixel-led, motion-first frontend<br><span style="color:var(--accent)">that feels alive.</span></h1>
+        <p class="lead">This single-page demo packs layered glass, tactile motion, responsive layout, and accessible structure — everything you'd expect from a modern, thoughtful frontend. Interact with the cards, toggle micro-interactions, and feel the motion system.</p>
+
+        <div class="actions">
+          <button class="btn" id="exploreBtn" aria-controls="features">Explore</button>
+          <button class="btn" id="themeToggle" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">Toggle Motion</button>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(90deg,#ff7ad6,#7c5cff);display:grid;place-items:center;font-weight:700">∞</div>
+            <div>
+              <div style="font-weight:700">Physics-based motion</div>
+              <div style="font-size:13px;color:var(--muted)">Rendered with GSAP for buttery transitions</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- feature summary -->
+        <div class="features" id="features" style="margin-top:22px">
+          <div class="feature">
+            <h3>Fluid motion</h3>
+            <p class="small subtle">Easing tuned for natural feeling, with reduce-motion respect.</p>
+          </div>
+          <div class="feature">
+            <h3>Layered depth</h3>
+            <p class="small subtle">Glassmorphism, soft shadows, and dynamic blur layers.</p>
+          </div>
+          <div class="feature">
+            <h3>Interaction-first</h3>
+            <p class="small subtle">Micro-interactions amplify clarity and delight.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- right: showcase device -->
+      <aside class="showcase" aria-label="Showcase">
+        <div class="device" id="deviceCard" role="region" aria-label="Interactive preview">
+          <div class="top">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="font-weight:800">Pinnacle</div>
+              <div class="subtle" style="font-size:13px">— live preview</div>
+            </div>
+            <div class="dots" aria-hidden="true">
+              <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+          </div>
+
+          <div class="screen" id="gridScreen" aria-hidden="false">
+            <div class="card" data-card>
+              <div class="small">Traffic</div>
+              <div class="big">+24.6%</div>
+              <div style="font-size:12px;color:var(--muted)">Compared to last week</div>
+            </div>
+            <div class="card" data-card>
+              <div class="small">Conversion</div>
+              <div class="big">3.8%</div>
+              <div style="font-size:12px;color:var(--muted)">Top funnel improvements</div>
+            </div>
+            <div class="card" data-card>
+              <div class="small">Latency</div>
+              <div class="big">52ms</div>
+              <div style="font-size:12px;color:var(--muted)">Average req time</div>
+            </div>
+            <div class="card" data-card>
+              <div class="small">Active</div>
+              <div class="big">8,424</div>
+              <div style="font-size:12px;color:var(--muted)">Daily users</div>
+            </div>
+            <div class="card" data-card>
+              <div class="small">Revenue</div>
+              <div class="big">$84.2k</div>
+              <div style="font-size:12px;color:var(--muted)">Monthly</div>
+            </div>
+            <div class="card" data-card>
+              <div class="small">Errors</div>
+              <div class="big">0.1%</div>
+              <div style="font-size:12px;color:var(--muted)">SLA healthy</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:14px;align-items:center">
+            <button class="btn" id="cardAction">Open Dashboard</button>
+            <div style="font-size:13px;color:var(--muted)">Live preview interactions — hover cards</div>
+          </div>
+        </div>
+
+        <!-- gallery -->
+        <div class="gallery" id="gallery" aria-label="Gallery">
+          <div class="photo" style="background:linear-gradient(135deg,#7c5cff,#00d4ff)"><img src="https://images.unsplash.com/photo-1517816743773-6e0fd518b4a6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc" alt="sample 1"/></div>
+          <div class="photo" style="background:linear-gradient(135deg,#ff7ad6,#7c5cff)"><img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=def" alt="sample 2"/></div>
+          <div class="photo" style="background:linear-gradient(135deg,#00d4ff,#7c5cff)"><img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ghi" alt="sample 3"/></div>
+          <div class="photo" style="background:linear-gradient(135deg,#7c5cff,#00d4ff)"><img src="https://images.unsplash.com/photo-1483058712412-4245e9b90334?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=jkl" alt="sample 4"/></div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta" id="pricing" aria-label="Pricing CTA">
+          <div>
+            <div style="font-size:13px;color:var(--muted)">Start building with</div>
+            <div class="price">$49 / month</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:6px">Includes motion system & component library</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="btn">Get started</button>
+            <a href="#contact" class="subtle">Contact sales →</a>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+
+    <!-- more content -->
+    <section style="margin-top:22px">
+      <h2 style="margin-bottom:6px">Interaction playground</h2>
+      <p class="subtle">Click and hover on items below to feel micro-interactions. Toggle "motion" to see reduced-motion mode.</p>
+
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <div class="card" style="min-width:220px">
+          <div class="small">Interactive</div>
+          <div class="big">Tilt + Depth</div>
+          <div style="font-size:12px;color:var(--muted)">Move your cursor across the card</div>
+        </div>
+        <div class="card" style="min-width:220px">
+          <div class="small">Microcopy</div>
+          <div class="big">Subtle Animations</div>
+          <div style="font-size:12px;color:var(--muted)">Hover and press to see tactile feedback</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <div style="font-weight:700">Pinnacle UI</div>
+          <div style="color:var(--muted);font-size:13px">Built with care • Accessible • Motion-first</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <a href="#" class="subtle">Privacy</a>
+          <a href="#" class="subtle">Terms</a>
+          <a href="#" class="subtle">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js" integrity="" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.0/gsap.min.js" integrity="" crossorigin="anonymous"></script>
+
+  <script>
+    // Motion system toggle & graceful degrade
+    (function(){
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let motionEnabled = !prefersReduced;
+
+      // Elements
+      const cursor = document.getElementById('cursor');
+      const btnToggle = document.getElementById('themeToggle');
+      const exploreBtn = document.getElementById('exploreBtn');
+      const deviceCard = document.getElementById('deviceCard');
+      const cards = document.querySelectorAll('[data-card]');
+      const grid = document.getElementById('gridScreen');
+
+      // Small helper: ripple on button
+      function ripple(e){
+        const el = e.currentTarget;
+        const r = document.createElement('span');
+        const rect = el.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        r.style.position = 'absolute';
+        r.style.left = (e.clientX - rect.left - size/2) + 'px';
+        r.style.top = (e.clientY - rect.top - size/2) + 'px';
+        r.style.width = r.style.height = size + 'px';
+        r.style.background = 'rgba(255,255,255,0.06)';
+        r.style.borderRadius = '50%';
+        r.style.pointerEvents = 'none';
+        r.style.transform = 'scale(0)';
+        r.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1), opacity .6s';
+        el.style.position = 'relative';
+        el.appendChild(r);
+        requestAnimationFrame(()=>r.style.transform = 'scale(1)');
+        setTimeout(()=>{ r.style.opacity = '0'; }, 300);
+        setTimeout(()=>el.removeChild(r), 900);
+      }
+
+      // Cursor follow
+      let lastMove = 0;
+      window.addEventListener('mousemove', (e)=>{
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        lastMove = performance.now();
+      });
+
+      // Hover effects for interactive elements
+      const interactiveEls = document.querySelectorAll('button, a, .card, .photo');
+      interactiveEls.forEach(el=>{
+        el.addEventListener('mouseenter', ()=>cursor.classList.add('active'));
+        el.addEventListener('mouseleave', ()=>cursor.classList.remove('active'));
+      });
+
+      // Button ripple
+      document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click', ripple));
+
+      // Vanilla Tilt on cards (if motion enabled)
+      function applyTilt(enable){
+        cards.forEach(c=> {
+          if(enable){
+            VanillaTilt.init(c, {max:10, speed:400, glare:true, 'max-glare':0.08});
+          }else{
+            if(c.vanillaTilt) c.vanillaTilt.destroy();
+          }
+        });
+      }
+
+      // GSAP entrance
+      function entrance(){
+        if(!motionEnabled) return;
+        gsap.from('.logo', {y:-8, opacity:0, duration:0.7, ease:'power2.out'});
+        gsap.from('.title', {y:18, opacity:0, duration:0.9, delay:0.2, ease:'power3.out'});
+        gsap.from('.card', {y:18, opacity:0, duration:0.8, stagger:0.06, delay:0.3, ease:'power3.out'});
+        gsap.from('.feature', {y:12, opacity:0, duration:0.7, stagger:0.06, delay:0.55});
+      }
+
+      // Small live hover animation on device card
+      function deviceHover() {
+        if(!motionEnabled) return;
+        deviceCard.addEventListener('mousemove', (e)=>{
+          const rect = deviceCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          gsap.to(deviceCard, {rotationY: x * 6, rotationX: -y * 6, transformPerspective:700, transformOrigin:'center', duration:0.6, ease:'power3.out'});
+        });
+        deviceCard.addEventListener('mouseleave', ()=>gsap.to(deviceCard, {rotationY:0, rotationX:0, duration:0.8, ease:'elastic.out(1,0.6)'}));
+      }
+
+      // subtle periodic float
+      function floatLoop(){
+        if(!motionEnabled) return;
+        gsap.to('.device', {y:6, repeat:-1, yoyo:true, duration:6, ease:'sine.inOut', opacity:1});
+      }
+
+      // card interactions: pulse on click then open (simulated)
+      document.querySelectorAll('[data-card]').forEach(el=>{
+        el.addEventListener('click', ()=>{
+          if(motionEnabled){
+            gsap.fromTo(el, {scale:1}, {scale:0.98, duration:0.08, yoyo:true, repeat:1, ease:'power1.inOut'});
+          }
+          // small content reveal: temporarily show toast-like feedback
+          const t = document.createElement('div');
+          t.textContent = 'Opening insight...';
+          t.style.position='fixed';t.style.right='22px';t.style.bottom='22px';t.style.padding='10px 14px';t.style.borderRadius='10px';
+          t.style.background='linear-gradient(90deg, rgba(124,92,255,0.18), rgba(0,212,255,0.12))';t.style.backdropFilter='blur(6px)';
+          t.style.color='white';t.style.fontWeight='700';t.style.zIndex=99999;document.body.appendChild(t);
+          setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>document.body.removeChild(t),400); },1200);
+        });
+      });
+
+      // Explore button scroll
+      exploreBtn.addEventListener('click', (e)=>{
+        document.getElementById('features').scrollIntoView({behavior: motionEnabled ? 'smooth':'auto', block:'center'});
+      });
+
+      // Motion toggle
+      btnToggle.addEventListener('click', ()=>{
+        motionEnabled = !motionEnabled;
+        btnToggle.textContent = motionEnabled ? 'Disable Motion' : 'Enable Motion';
+        if(motionEnabled){
+          applyTilt(true);
+          entrance();
+          deviceHover();
+          floatLoop();
+        } else {
+          applyTilt(false);
+          gsap.killTweensOf('*');
+          // reset transforms
+          gsap.set(document.querySelectorAll('.device, .card'), {clearProps:'transform'});
+        }
+      });
+
+      // init
+      btnToggle.textContent = motionEnabled ? 'Disable Motion' : 'Enable Motion';
+      applyTilt(motionEnabled);
+      entrance();
+      deviceHover();
+      floatLoop();
+
+      // Accessibility: keyboard focus styles (show visible ring)
+      document.addEventListener('keyup', (e)=>{
+        if(e.key === 'Tab') document.body.classList.add('user-tabbed');
+      });
+
+      // small lazy hover effect on gallery photos
+      document.querySelectorAll('.photo').forEach((p,i)=>{
+        p.addEventListener('mouseenter', ()=> {
+          if(!motionEnabled) return;
+          gsap.to(p.querySelector('img'), {scale:1.06, duration:0.7, ease:'power3.out'});
+        });
+        p.addEventListener('mouseleave', ()=> {
+          gsap.to(p.querySelector('img'), {scale:1.02, duration:0.7, ease:'power3.out'});
+        });
+      });
+
+      // remove custom cursor on touch devices
+      function isTouchDevice(){ return 'ontouchstart' in window || navigator.maxTouchPoints > 0; }
+      if(isTouchDevice()){ cursor.style.display='none'; }
+
+      // small performance: hide cursor if idle a while
+      let idleTimer;
+      function showCursor(){ cursor.style.opacity='1'; clearTimeout(idleTimer); idleTimer = setTimeout(()=>cursor.style.opacity='0', 1800); }
+      window.addEventListener('mousemove', showCursor);
+
+      // clean up on unload
+      window.addEventListener('beforeunload', ()=>gsap.killTweensOf('*'));
+    })();
+  </script>
+</body>
+</html>
